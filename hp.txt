@@ -1,0 +1,140 @@
+# Basic settings
+mode: rule
+allow-lan: true
+mixed-port: 7890
+bind-address: '*'
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+log-level: info
+global-ua: clash.meta
+
+# Geo settings
+geodata-mode: true
+geox-url:
+  geoip: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat"
+  geosite: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"
+geo-auto-update: true
+geo-update-interval: 24
+
+# Profile persistence
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+# Traffic sniffing
+sniffer:
+  enable: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - "+.push.apple.com"
+
+# TUN mode settings
+tun:
+  enable: true
+  stack: mixed
+  dns-hijack:
+    - "any:53"
+    - "tcp://any:53"
+  auto-route: true
+  auto-detect-interface: true
+
+# DNS
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - geosite:private
+    - geosite:category-ir
+    - "*.lan"
+    - "*.local"
+    - "*.arpa"
+    - "*.msftncsi.com"
+    - www.msftconnecttest.com
+    - "*.ntp.org"
+    - time.windows.com
+    - time.apple.com
+    - +.push.apple.com
+    - +.pub.3gppnetwork.org
+  use-hosts: true
+  respect-rules: true
+  default-nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+  nameserver:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+  nameserver-policy:
+    "geosite:category-ir":
+      - system
+    "geosite:geolocation-!cn":
+      - https://cloudflare-dns.com/dns-query#proxy=Proxy-Select
+      - https://dns.google/dns-query#proxy=Proxy-Select
+  proxy-server-nameserver:
+    - system
+    - 1.1.1.1
+
+# Proxy groups
+proxy-groups:
+  - name: Proxy-Select
+    type: select
+    include-all: true
+    proxies: [Endpoint-Manual, Endpoint-Auto, Endpoint-Failover, DIRECT]
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Rocket.png"
+  - name: Endpoint-Manual
+    type: select
+    proxies: ["Official IPv4 | 162.159.198.137 | 8095 | MASQUE Nav"]
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Static.png"
+  - name: Endpoint-Auto
+    type: url-test
+    url: https://cloudflare.com/cdn-cgi/trace
+    interval: 300
+    tolerance: 30
+    proxies: ["Official IPv4 | 162.159.198.137 | 8095 | MASQUE Nav"]
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png"
+  - name: Endpoint-Failover
+    type: fallback
+    url: https://cloudflare.com/cdn-cgi/trace
+    interval: 300
+    proxies: ["Official IPv4 | 162.159.198.137 | 8095 | MASQUE Nav"]
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png"
+
+# Rules
+rules:
+  # Private addresses (direct)
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
+
+  # Domestic Iran (direct)
+  - GEOSITE,category-ir,DIRECT
+  - GEOIP,IR,DIRECT,no-resolve
+
+  # Everything else through proxy
+  - MATCH,Proxy-Select
+
+proxies:
+  - name: "Official IPv4 | 162.159.198.137 | 8095 | MASQUE Nav"
+    type: masque
+    server: 162.159.198.137
+    port: 8095
+    private-key: MHcCAQEEINO5kzZDTmH+WJJMHrU/gjHrWUip00/+so81ykyZVwaXoAoGCCqGSM49AwEHoUQDQgAECeBYLxydPYndB8IEFqIBh3gA8Prq4J8hfZBfFfCc6AmzuO0x/JOmyd6BntoAeKW7cWpyolsDjN65ItI54kb9NQ==
+    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8dd2:b45f:35a0:1373:8314
+    uri: https://cloudflareaccess.com
+    mtu: 1280
+    udp: true
+    remote-dns-resolve: true
+    congestion-controller: bbr
+    dns: [ 1.1.1.1, 8.8.8.8 ]
+    sni: tgju.org
+    network: h2
