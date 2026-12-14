@@ -96,7 +96,7 @@ proxy-groups:
     type: select
     proxies:
       - "🚀 انتخاب خودکار (بهترین)"
-      - DIRECT
+      - DIRECT-😎
     include-all: true
 
   - name: "🚀 انتخاب خودکار (بهترین)"
