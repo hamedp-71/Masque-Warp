@@ -77,36 +77,32 @@ dns:
     "geosite:category-ir":
       - system
     "geosite:geolocation-!cn":
-      - https://cloudflare-dns.com/dns-query#proxy=Proxy-Select
-      - https://dns.google/dns-query#proxy=Proxy-Select
+      - "https://cloudflare-dns.com/dns-query#proxy=🌐 گلوبال"
+      - "https://dns.google/dns-query#proxy=🌐 گلوبال"
   proxy-server-nameserver:
     - system
     - 1.1.1.1
 
 # Proxy groups
 proxy-groups:
-  - name: Proxy-Select
+  - name: "🌐 گلوبال"
     type: select
+    proxies:
+      - "🚀 انتخاب خودکار (بهترین)"
+      - DIRECT
     include-all: true
-    proxies: [Endpoint-Manual, Endpoint-Auto, Endpoint-Failover, DIRECT]
     icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Rocket.png"
-  - name: Endpoint-Manual
-    type: select
-    proxies: ["Official IPv4 | 162.159.198.137 | 8095 | MASQUE Nav"]
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Static.png"
-  - name: Endpoint-Auto
+
+  - name: "🚀 انتخاب خودکار (بهترین)"
     type: url-test
-    url: https://cloudflare.com/cdn-cgi/trace
+    url: "https://www.gstatic.com/generate_204"
     interval: 300
-    tolerance: 30
-    proxies: ["Official IPv4 | 162.159.198.137 | 8095 | MASQUE Nav"]
+    timeout: 5000
+    max-failed-times: 2
+    tolerance: 50
+    lazy: true
+    include-all: true
     icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png"
-  - name: Endpoint-Failover
-    type: fallback
-    url: https://cloudflare.com/cdn-cgi/trace
-    interval: 300
-    proxies: ["Official IPv4 | 162.159.198.137 | 8095 | MASQUE Nav"]
-    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png"
 
 # Rules
 rules:
@@ -119,8 +115,9 @@ rules:
   - GEOIP,IR,DIRECT,no-resolve
 
   # Everything else through proxy
-  - MATCH,Proxy-Select
+  - MATCH,🌐 گلوبال
 
+# Proxies list
 proxies:
   - name: "Official IPv4 | 162.159.198.137 | 8095 | MASQUE Nav"
     type: masque
