@@ -68,12 +68,10 @@ dns:
   use-hosts: true
   respect-rules: true
   
-  # استفاده از DNS سیستم داخلی برای جلوگیری از قطع شدن مستقیم
-  default-nameserver:
+   default-nameserver:
     - system
     - 119.29.29.29
 
-  # دی‌ان‌اس مخصوص خروجی دایرکت (حل مشکل قطع شدن دایرکت)
   direct-nameserver:
     - system
     - 10.202.10.202
