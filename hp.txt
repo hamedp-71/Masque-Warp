@@ -157,5 +157,5 @@ proxies:
     remote-dns-resolve: true
     congestion-controller: bbr
     dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: tgju.org
+    sni: chatgpt.com
     network: h2
