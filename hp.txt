@@ -67,21 +67,30 @@ dns:
     - +.pub.3gppnetwork.org
   use-hosts: true
   respect-rules: true
+  
+  # استفاده از DNS سیستم داخلی برای جلوگیری از قطع شدن مستقیم
   default-nameserver:
-    - 1.1.1.1
-    - 8.8.8.8
+    - system
+    - 119.29.29.29
+
+  # دی‌ان‌اس مخصوص خروجی دایرکت (حل مشکل قطع شدن دایرکت)
+  direct-nameserver:
+    - system
+    - 10.202.10.202
+
   nameserver:
     - https://cloudflare-dns.com/dns-query
     - https://dns.google/dns-query
+
   nameserver-policy:
     "geosite:category-ir":
       - system
     "geosite:geolocation-!cn":
       - "https://cloudflare-dns.com/dns-query#proxy=🌐 گلوبال"
       - "https://dns.google/dns-query#proxy=🌐 گلوبال"
+
   proxy-server-nameserver:
     - system
-    - 1.1.1.1
 
 # Proxy groups
 proxy-groups:
@@ -94,7 +103,7 @@ proxy-groups:
 
   - name: "🚀 انتخاب خودکار (بهترین)"
     type: url-test
-    url: "http://captive.apple.com"
+    url: "http://cp.cloudflare.com/generate_204"
     interval: 300
     timeout: 5000
     max-failed-times: 2
