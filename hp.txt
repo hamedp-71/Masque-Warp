@@ -145,17 +145,17 @@ proxies:
 
   - name: "|hamedvpns-Warp-2|"
     type: masque
-    server: 162.159.198.138
-    port: 8095
-    private-key: MHcCAQEEINO5kzZDTmH+WJJMHrU/gjHrWUip00/+so81ykyZVwaXoAoGCCqGSM49AwEHoUQDQgAECeBYLxydPYndB8IEFqIBh3gA8Prq4J8hfZBfFfCc6AmzuO0x/JOmyd6BntoAeKW7cWpyolsDjN65ItI54kb9NQ==
+    server: 162.159.198.51
+    port: 443
+    private-key: MHcCAQEEINdigCAEFvv0Myk7l0jS5e4uW0zPbaB23M8vcta0kBIKoAoGCCqGSM49AwEHoUQDQgAE12OyOaC6cCTzrLSiRb+aRoYFokfmB90iDFlxWUfCk6a1rD6jcSt3HrhR6YJhfbiiynY3GxdiAmiFlV0IDS/E2w==
     public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:8dd2:b45f:35a0:1373:8314
+    ipv6: 2606:4700:110:8eff:c53f:5709:5246:ce17
     uri: https://cloudflareaccess.com
     mtu: 1280
     udp: true
     remote-dns-resolve: true
     congestion-controller: bbr
     dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: chatgpt.com
+    sni: tgju.org
     network: h2
