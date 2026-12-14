@@ -155,5 +155,5 @@ proxies:
     remote-dns-resolve: true
     congestion-controller: bbr
     dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: chatgpt.com
+    sni: grok.com
     network: h2
