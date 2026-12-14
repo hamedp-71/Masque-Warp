@@ -102,7 +102,7 @@ proxy-groups:
   - name: "🚀 انتخاب خودکار (بهترین)"
     type: url-test
     url: "http://cp.cloudflare.com/generate_204"
-    interval: 300
+    interval: 120
     timeout: 5000
     max-failed-times: 2
     tolerance: 50
