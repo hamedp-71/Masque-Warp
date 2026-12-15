@@ -124,6 +124,23 @@ rules:
 
 # Proxies list
 proxies:
+  - name: "Germany 🇩🇪 IPv6"
+    type: masque
+    server: 2001:67c:2960:6464::a29f:c602
+    port: 8095
+    private-key: MHcCAQEEIO9g6kZGn76BMhXPL42zMZqAnuzjAwZdP4cAU218kX41oAoGCCqGSM49AwEHoUQDQgAEtfMrwmoCmrrVHiPuI8TbuRh/N4uVmSevzvMSrfA2zh2+oRxIXdTxeZdM4lz4uTOHKqlsWgaXsOBX8jurioIg7A==
+    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8ca0:be1a:39ab:b437:c658
+    uri: https://cloudflareaccess.com
+    mtu: 1280
+    udp: false
+    remote-dns-resolve: true
+    congestion-controller: bbr
+    dns: [ https://1.1.1.1/dns-query, https://8.8.8.8/dns-query ]
+    sni: consumer-masque-proxy.cloudflareclient.com
+    network: h3-l4proxy
+
   - name: "⭐️hamedvpns-Warp-3⭐️"
     type: masque
     server: 162.159.198.238
