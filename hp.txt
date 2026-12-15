@@ -124,36 +124,53 @@ rules:
 
 # Proxies list
 proxies:
-  - name: "⭐️hamedvpns-Warp-1⭐️"
+  - name: "⭐️hamedvpns-Warp-3⭐️"
     type: masque
-    server: 162.159.198.137
-    port: 8095
-    private-key: MHcCAQEEINO5kzZDTmH+WJJMHrU/gjHrWUip00/+so81ykyZVwaXoAoGCCqGSM49AwEHoUQDQgAECeBYLxydPYndB8IEFqIBh3gA8Prq4J8hfZBfFfCc6AmzuO0x/JOmyd6BntoAeKW7cWpyolsDjN65ItI54kb9NQ==
+    server: 162.159.198.238
+    port: 500
+    private-key: MHcCAQEEIMyu8x6r5ky5+wdHHOKodQR6/69oud0iOa0DGLFWnqFQoAoGCCqGSM49AwEHoUQDQgAEqv9cyHGtMEKvK1MR/Uf2GsdUWp1sfdee5ODhsNpl/TyaZysGceJPvFJDUJS1/BfkILG7t3Swkkb4j9wjTheG8A==
     public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:8dd2:b45f:35a0:1373:8314
+    ipv6: 2606:4700:110:8f16:31f6:ce81:7969:78dd
     uri: https://cloudflareaccess.com
     mtu: 1280
     udp: true
     remote-dns-resolve: true
     congestion-controller: bbr
     dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: grok.com
+    sni: tgju.org
     network: h2
 
   - name: "⚡️hamedvpns-Warp-2⚡️"
     type: masque
-    server: 162.159.198.51
-    port: 443
-    private-key: MHcCAQEEINdigCAEFvv0Myk7l0jS5e4uW0zPbaB23M8vcta0kBIKoAoGCCqGSM49AwEHoUQDQgAE12OyOaC6cCTzrLSiRb+aRoYFokfmB90iDFlxWUfCk6a1rD6jcSt3HrhR6YJhfbiiynY3GxdiAmiFlV0IDS/E2w==
+    server: 162.159.198.150
+    port: 8443
+    private-key: MHcCAQEEICZ/eqgcsyhUmyhrDTejvBJ5/By89rUbZukYx0+SVvKJoAoGCCqGSM49AwEHoUQDQgAErFhiyqwTDDUQkfZNVZIzBFBwPT/3nR+li/wMakVXeP7yhP/kb0o/7zkZpySEoD8a59A4CAoPWTwhdZooc3n0OA==
     public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:8eff:c53f:5709:5246:ce17
+    ipv6: 2606:4700:110:82f9:a6e4:5d1b:6928:fcc
     uri: https://cloudflareaccess.com
     mtu: 1280
     udp: true
     remote-dns-resolve: true
     congestion-controller: bbr
     dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: grok.com
+    sni: tgju.org
+    network: h2
+
+  - name: "⚡️hamedvpns-Warp-1⚡️"
+    type: masque
+    server: 162.159.198.129
+    port: 4500
+    private-key: MHcCAQEEIJGZc5RNLnOPnXo+SfLrEBPsm1dAKzjSXhxFeuAd23gIoAoGCCqGSM49AwEHoUQDQgAEf5qg4/rt6b6KAqIbiKgFK6dFFUeEj3mjrQ0RFmWxrjHjtAMqdgl3+vGr2jZr7sJSRKAqkixdjva8ITX0yuEfiA==
+    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8c4f:fa2c:28bc:3d11:c55e
+    uri: https://cloudflareaccess.com
+    mtu: 1280
+    udp: true
+    remote-dns-resolve: true
+    congestion-controller: bbr
+    dns: [ 1.1.1.1, 8.8.8.8 ]
+    sni: tgju.org
     network: h2
