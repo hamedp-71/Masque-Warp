@@ -177,34 +177,34 @@ proxies:
 
   - name: "⚡️hamedvpns-Warp-1⚡️"
     type: masque
-    server: 162.159.198.129
-    port: 4500
-    private-key: MHcCAQEEIJGZc5RNLnOPnXo+SfLrEBPsm1dAKzjSXhxFeuAd23gIoAoGCCqGSM49AwEHoUQDQgAEf5qg4/rt6b6KAqIbiKgFK6dFFUeEj3mjrQ0RFmWxrjHjtAMqdgl3+vGr2jZr7sJSRKAqkixdjva8ITX0yuEfiA==
+    server: 162.159.198.237
+    port: 8095
+    private-key: MHcCAQEEIDg/pH0E+rIYDZz2HwTOIMj3LDAEOgS0EfM9XbjwWIgZoAoGCCqGSM49AwEHoUQDQgAEhohviUshegqlmlA1XUHsD2IXO2jUAjJdUH1zG7Sh9dqpHeVcwBOZy34A4SQ57oJLyuwh+u1BPc9Q4gPwaQKfvg==
     public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:8c4f:fa2c:28bc:3d11:c55e
+    ipv6: 2606:4700:110:8a9b:d175:c81d:da5b:7954
     uri: https://cloudflareaccess.com
     mtu: 1280
     udp: true
     remote-dns-resolve: true
     congestion-controller: bbr
-    dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: grok.com
+    dns: [ 1.1.1.1, 8.8.8.8, 2606:4700:4700::1111, 2001:4860:4860::8888 ]
+    sni: tgju.org
     network: h2
 
   - name: "⚡️hamedvpns-Warp⚡️"
     type: masque
-    server: 162.159.198.146
-    port: 4443
-    private-key: MHcCAQEEIBe9M/eLApUzod2E2EIeVIqTn+Bt6oR5LIFpI7wPEWuooAoGCCqGSM49AwEHoUQDQgAEyJTHH6t9Oy+iEQgYysrcHXHJVsotv8iI2uQCB1AJT7ZUXhca/FFqMz44zljyfeMSOedCRCPjZeHzG9YDhyOHLw==
+    server: 162.159.198.215
+    port: 1701
+    private-key: MHcCAQEEIIlSY6gWE2bhbpkrf0/OZJmaSQag75NChZ5F6yEKT65JoAoGCCqGSM49AwEHoUQDQgAEB9cG7H0WKeaOmR0EmfFrYKYFl2XOTDO9BfHMpPTFEFuDduRdurhv4IBJrpA6j/zZDiPmxrjy2y1axs6sS6arEw==
     public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
     ip: 172.16.0.2
-    ipv6: 2606:4700:110:8608:bea4:2f55:3b2a:db66
+    ipv6: 2606:4700:110:8801:b1d:6f4a:6683:5049
     uri: https://cloudflareaccess.com
     mtu: 1280
     udp: true
     remote-dns-resolve: true
     congestion-controller: bbr
-    dns: [ 1.1.1.1, 8.8.8.8 ]
+    dns: [ 1.1.1.1, 8.8.8.8, 2606:4700:4700::1111, 2001:4860:4860::8888 ]
     sni: tgju.org
     network: h2
